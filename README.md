@@ -2,6 +2,10 @@
 
 **Apri su Windows i progetti GarageBand per Mac supportati ed estrai le tracce separate, mantenendo la sincronizzazione.**
 
+**[Scarica Litti Garage Studio 1.5.0 per Windows x64 (MSI, 64,5 MiB)](https://github.com/LittiLuigi/Litti-Garage-Studio/releases/download/v1.5.0/Litti-Garage-Studio-1.5.0-x64.msi)** · [Licenze e sorgenti dei componenti](LICENZE.md) · [SHA-256](https://github.com/LittiLuigi/Litti-Garage-Studio/releases/download/v1.5.0/SHA256SUMS.txt)
+
+L'installer include Python e FFmpeg. Per installare e usare l'editor non serve scaricare altro.
+
 Hai ancora la cartella `.band` di un brano registrato sul Mac e vuoi continuare a lavorarci sul PC? Litti Garage Studio ricostruisce la posizione delle regioni sulla timeline, legge le registrazioni audio e recupera le note MIDI modificabili. Puoi ascoltare una traccia alla volta, intervenire sul mix oppure esportare le singole parti per usarle in un altro editor.
 
 *Open supported GarageBand for Mac projects on Windows, export time-aligned audio tracks and recover editable MIDI notes.*
@@ -34,7 +38,17 @@ Le prove hanno riguardato due progetti reali, uno con quattro tracce audio e uno
 
 ## Avvio su Windows
 
-Questa distribuzione contiene i sorgenti. Per Windows x64 serve **Python 3.12 a 64 bit** con il launcher `py` oppure il comando `python` associato a quella versione.
+### Installazione da MSI
+
+1. Scarica [l'installer per Windows x64](https://github.com/LittiLuigi/Litti-Garage-Studio/releases/download/v1.5.0/Litti-Garage-Studio-1.5.0-x64.msi) e aprilo con un doppio clic.
+2. Scegli la cartella di destinazione e se creare l'icona sul desktop. Premi **Installa**.
+3. Apri **Litti Garage Studio** dal menu Start. L'editor, la riga di comando e il server MCP usano il runtime Python incluso. Solo la separazione facoltativa con Demucs richiede un ambiente esterno.
+
+Il pacchetto è privo di firma digitale. Windows può indicare un autore sconosciuto. Puoi controllare l'impronta SHA-256 con [queste istruzioni](LICENZE.md). L'MSI include FFmpeg 9.0.2 sotto LGPL 2.1 o successiva e Qt 6.12.1 sotto LGPL 3. [Scarica i sorgenti dei componenti](https://github.com/LittiLuigi/Litti-Garage-Studio/releases/download/v1.5.0/LGS-1.5.0-ThirdParty-Sources.zip).
+
+### Avvio dai sorgenti per sviluppatori
+
+Per eseguire direttamente i sorgenti serve **Python 3.12 a 64 bit** con il launcher `py` oppure il comando `python` associato a quella versione.
 
 1. Scarica il progetto da **Code → Download ZIP** ed estrailo in una cartella scrivibile.
 2. Apri **Avvia.cmd**. Al primo avvio lo script crea un ambiente Python locale in `.venv`, scarica le dipendenze da PyPI e compila il motore audio C con Zig. Servono Internet e alcuni minuti.
@@ -49,10 +63,10 @@ Per compilare gli eseguibili e creare l'installer MSI sul tuo PC, segui [Svilupp
 - Premi **R** per scegliere microfono, scheda audio o ingresso MIDI. La registrazione può andare su una traccia nuova o su quella selezionata.
 - Usa il terminale, l'API Python o il server MCP per lavorare sulle copie salvate, anche da Codex o Claude.
 
-Dopo il primo avvio puoi estrarre le tracce anche da PowerShell, nella cartella dei sorgenti. Sostituisci i percorsi di esempio e scegli una cartella di destinazione nuova.
+Dopo l'installazione puoi estrarre le tracce anche da PowerShell, nella cartella del programma. Sostituisci i percorsi di esempio e scegli una cartella di destinazione nuova.
 
 ```powershell
-.\.venv\Scripts\python.exe studio.py "D:\Musica\Brano.band" --stems "D:\Musica\Tracce" --format wav --bits 24
+.\litti-garage-cli.exe "D:\Musica\Brano.band" --stems "D:\Musica\Tracce" --format wav --bits 24
 ```
 
 Per segnalare un problema di compatibilità indica versione di GarageBand, frequenza di campionamento, numero e tipo delle tracce e messaggio di errore. Ometti registrazioni private, progetti personali e percorsi con dati sensibili.
